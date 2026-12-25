@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI Research — Dec 2026</title>
+<meta name="claude:search" content="Research report on UI design trends and components from 21st.dev and Dribbble for late 2026. Covers bento grids, glassmorphism, agentic UX, dark dashboards, animated hero sections, shadcn component libraries, and micro-interactions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+/* Palette: slate blues + warm accent, DM Serif Display + DM Sans, editorial report layout */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --text: #1a1d23;
+  --text-muted: #5c6370;
+  --accent: #3b5bdb;
+  --accent-light: #edf0ff;
+  --border: #e2e5eb;
+  --tag-bg: #f0f1f4;
+  --heading: #0f1114;
+  --section-num: #c5cad4;
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1114;
+    --surface: #1a1d23;
+    --text: #d8dbe3;
+    --text-muted: #8891a0;
+    --accent: #7b9cff;
+    --accent-light: #1e243a;
+    --border: #2a2e38;
+    --tag-bg: #22262f;
+    --heading: #eceef2;
+    --section-num: #3a3f4a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1114;
+  --surface: #1a1d23;
+  --text: #d8dbe3;
+  --text-muted: #8891a0;
+  --accent: #7b9cff;
+  --accent-light: #1e243a;
+  --border: #2a2e38;
+  --tag-bg: #22262f;
+  --heading: #eceef2;
+  --section-num: #3a3f4a;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+header {
+  margin-bottom: 48px;
+}
+
+.date {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.15;
+  color: var(--heading);
+  text-wrap: balance;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  font-size: 17px;
+  color: var(--text-muted);
+  max-width: 56ch;
+  line-height: 1.6;
+}
+
+.sources-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.sources-bar span {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 100px;
+  background: var(--tag-bg);
+  color: var(--text-muted);
+}
+
+section {
+  margin-bottom: 48px;
+}
+
+.section-label {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.section-num {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 1;
+  color: var(--section-num);
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--heading);
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--heading);
+  margin-bottom: 8px;
+  margin-top: 24px;
+}
+
+p, li {
+  font-size: 15px;
+  color: var(--text);
+  max-width: 65ch;
+}
+
+p + p { margin-top: 12px; }
+
+ul {
+  padding-left: 20px;
+  margin-top: 8px;
+}
+li { margin-bottom: 6px; }
+li::marker { color: var(--accent); }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+.card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--heading);
+  margin-bottom: 6px;
+}
+.card-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--accent-light);
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.highlight-box {
+  background: var(--accent-light);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 16px 20px;
+  margin-top: 16px;
+}
+.highlight-box p {
+  font-size: 14px;
+  color: var(--text);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  font-size: 14px;
+}
+th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 8px 12px;
+  border-bottom: 2px solid var(--border);
+}
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+
+.link-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 12px;
+}
+.link-list li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.link-list li:last-child { border-bottom: none; }
+.link-list a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+.link-list a:hover { text-decoration: underline; }
+.link-list .link-domain {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin-left: 6px;
+}
+
+@media (max-width: 500px) {
+  .page { padding: 32px 16px 60px; }
+  .section-num { font-size: 36px; }
+  .card-grid { grid-template-columns: 1fr; }
+  table { font-size: 13px; }
+  th, td { padding: 8px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="date">December 25, 2026</div>
+  <h1>UI Element Research: 21st.dev & Dribbble</h1>
+  <p class="subtitle">A snapshot of trending components, design patterns, and emerging UI paradigms across the two most-watched design sources heading into 2027.</p>
+  <div class="sources-bar">
+    <span>21st.dev</span>
+    <span>Dribbble</span>
+    <span>Smashing Magazine</span>
+    <span>Agency roundups</span>
+  </div>
+</header>
+
+<!-- 1. Dominant Design Trends -->
+<section>
+  <div class="section-label">
+    <span class="section-num">01</span>
+    <h2>Dominant Design Trends for 2026–27</h2>
+  </div>
+  <p>Across Dribbble editorial roundups, agency showcases, and multiple trend reports, six patterns appear consistently.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="tag">Layout</span>
+      <div class="card-title">Bento Grids</div>
+      <div class="card-desc">The most consistently cited layout trend. Modular, asymmetric card groups that make complex dashboards easier to scan. Apple popularized the form; now it's everywhere from SaaS to portfolio sites.</div>
+    </div>
+    <div class="card">
+      <span class="tag">Surface</span>
+      <div class="card-title">Glassmorphism 2.0</div>
+      <div class="card-desc">Back in a subtler, more functional form. Apple's Liquid Glass brought translucent surfaces, blur, and depth into everyday UI. Less decorative than the 2021 wave — now used for layering and hierarchy.</div>
+    </div>
+    <div class="card">
+      <span class="tag">Theme</span>
+      <div class="card-title">Dark-First, Cinematic UI</div>
+      <div class="card-desc">Dribbble's product design roundup highlights darker systems across AI, education, and dashboards. Bold accent colors for key actions, paired with well-organized layouts for dense data.</div>
+    </div>
+    <div class="card">
+      <span class="tag">Motion</span>
+      <div class="card-title">Purposeful Micro-Interactions</div>
+      <div class="card-desc">Motion has matured: subtle, fast (under 300ms), always reversible. The "2.0" version adds haptic responses. Trend pieces stress that decorative animation is out; feedback animation is in.</div>
+    </div>
+    <div class="card">
+      <span class="tag">Emerging</span>
+      <div class="card-title">Agentic UX</div>
+      <div class="card-desc">Interfaces that change with each request. Dribbble's 2027 outlook and Smashing Magazine both cover autonomy dials, approval checkpoints, and "trust by design" patterns for AI-driven products.</div>
+    </div>
+    <div class="card">
+      <span class="tag">Hierarchy</span>
+      <div class="card-title">Bold Accents + Clean Hierarchy</div>
+      <div class="card-desc">Dribbble's best-shots roundup highlights a move toward strong accent colors on key actions, with generous whitespace and clear visual hierarchy in information-dense layouts.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Component Landscape on 21st.dev -->
+<section>
+  <div class="section-label">
+    <span class="section-num">02</span>
+    <h2>Component Landscape on 21st.dev</h2>
+  </div>
+  <p>21st.dev is a community marketplace of shadcn/ui-compatible React + Tailwind components. It now catalogs 12,000+ components across 207+ libraries. The largest categories by count:</p>
+
+  <table>
+    <thead>
+      <tr><th>Category</th><th>Count</th><th>Notable Entries</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Cards</td><td>~1,780</td><td>Animated cards, analytics cards, subscription cards</td></tr>
+      <tr><td>Animated components</td><td>~714</td><td>GSAP-based, Framer Motion, pure CSS keyframes</td></tr>
+      <tr><td>Buttons</td><td>~130+</td><td>Confetti buttons, progress-ring buttons, delivery-van buttons</td></tr>
+      <tr><td>Inputs</td><td>~102</td><td>Search bars, date pickers, OTP inputs</td></tr>
+      <tr><td>Hero sections</td><td>~60</td><td>Parallax, highlight, animated backgrounds</td></tr>
+      <tr><td>Background animations</td><td>60+</td><td>Aurora, particles, cloud shaders, meteor effects</td></tr>
+      <tr><td>Text animations</td><td>Various</td><td>Typewriter, word rotation, letter-by-letter reveal</td></tr>
+      <tr><td>Motion registries</td><td>82</td><td>shadcn-compatible motion effect sets</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Key Libraries Worth Watching</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">Aceternity UI</div>
+      <div class="card-desc">87 components. Known for jaw-dropping hero effects: aurora backgrounds, sparkles, 3D cards, bento grids, parallax. Best for marketing pages. New Cloud Shader for daytime sky backgrounds.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Magic UI</div>
+      <div class="card-desc">150+ components. Animated marquees, docks, number counters. Aimed at consistent site-wide animation. $199 one-time. Strongest for a uniform design system.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Unlumen UI</div>
+      <div class="card-desc">132 components via shadcn registry. Twenty components spotlighted in a 21st.dev blog post. Installable through the CLI.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Pace UI</div>
+      <div class="card-desc">Seven components, one of them widely adopted. Featured in a 21st.dev editorial. Focus on utility over breadth.</div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <p><strong>Installation note:</strong> Components can be installed via the shadcn CLI, copied as TSX, or pulled into Claude Code or Cursor via the 21st.dev MCP server. Check each component's license before shipping — authors vary.</p>
+  </div>
+</section>
+
+<!-- 3. Dribbble: Dashboard & Product UI -->
+<section>
+  <div class="section-label">
+    <span class="section-num">03</span>
+    <h2>Dribbble: Dashboard & Product UI Patterns</h2>
+  </div>
+  <p>Dribbble's 2026 "Best Shots" and Select roundups, plus community collections, surface recurring patterns in SaaS and product design.</p>
+
+  <h3>Dashboard Design</h3>
+  <ul>
+    <li><strong>Strong visual hierarchy:</strong> Top-rated shots use modular, scannable components. Performance metrics are easy to find and act on.</li>
+    <li><strong>Bento-style analytics cards:</strong> Subscription analytics, financial dashboards, and notification panels all use asymmetric bento layouts.</li>
+    <li><strong>Dark by default:</strong> The majority of product design showcases lean dark, using bold accent colors for status and actions.</li>
+    <li><strong>Function + polish balance:</strong> The 2026 web design roundup names "dashboards that balance function with visual polish" as a defining trend.</li>
+  </ul>
+
+  <h3>Navigation & Chrome</h3>
+  <ul>
+    <li><strong>Minimal sidebars:</strong> Collapsible sidebars with dropdown sub-menus. Icon-only collapsed state.</li>
+    <li><strong>Gradient hover/active states:</strong> Main navigation with gradient indicators for the current page.</li>
+    <li><strong>Pill-shaped buttons:</strong> Full pill radii for primary actions. Cards use moderate rounding.</li>
+  </ul>
+
+  <h3>Component Kits</h3>
+  <ul>
+    <li>Dark theme component sets that bundle buttons, cards, checkboxes, dropdowns, input fields, menus, and tabs as a matched system.</li>
+    <li>Financial and bank UI card components appearing frequently in curated collections.</li>
+  </ul>
+</section>
+
+<!-- 4. Agentic UX -->
+<section>
+  <div class="section-label">
+    <span class="section-num">04</span>
+    <h2>Agentic UX: The Emerging Paradigm</h2>
+  </div>
+  <p>Dribbble's 2027 outlook and Smashing Magazine's 2026 series identify a new class of UI patterns for AI-driven products. This is the most architecturally significant shift for product builders.</p>
+
+  <h3>Core Patterns</h3>
+  <table>
+    <thead>
+      <tr><th>Pattern</th><th>What It Does</th><th>Source</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Autonomy Dial</td><td>Lets users set how much an agent can do on its own, from ask-every-time to fully autonomous</td><td>Smashing Magazine, Feb 2026</td></tr>
+      <tr><td>Approval Checkpoints</td><td>Multi-step workflows that pause at the right moment for human review</td><td>Dev.to trend piece</td></tr>
+      <tr><td>Intent Previews</td><td>Show what the agent plans to do before it does it</td><td>Smashing Magazine, Feb 2026</td></tr>
+      <tr><td>Visible Status + Microcopy</td><td>Simple, clear explanations of what the agent is doing and why</td><td>Smashing Magazine, May 2026</td></tr>
+      <tr><td>Always-Available Stop</td><td>Pause or stop button always one click away; every action reversible</td><td>Multiple sources</td></tr>
+      <tr><td>Trust = Transparency + Control + Predictability</td><td>Salesforce's formula: show what, let them control how, behave predictably</td><td>Salesforce UX blog</td></tr>
+    </tbody>
+  </table>
+
+  <div class="highlight-box">
+    <p><strong>Key takeaway:</strong> The UI is moving from single-response chat toward systems that do work across multiple steps, then stop at the right moment for human review. Interfaces that change with each request need to earn trust through reversibility and transparency.</p>
+  </div>
+</section>
+
+<!-- 5. Animation & Motion -->
+<section>
+  <div class="section-label">
+    <span class="section-num">05</span>
+    <h2>Animation & Motion Libraries</h2>
+  </div>
+  <p>Motion (formerly Framer Motion) dominates the React animation space on 21st.dev. The trend is toward purposeful, fast transitions rather than decorative flourishes.</p>
+
+  <h3>What's Popular</h3>
+  <ul>
+    <li><strong>Hero parallax and highlight effects</strong> — Aceternity's signature. Used on marketing and landing pages.</li>
+    <li><strong>Background animations</strong> — Aurora effects, meteor showers, particle fields, cloud shaders. 60+ components on 21st.dev.</li>
+    <li><strong>Scroll-triggered reveals</strong> — Elements that animate as they enter the viewport, but start visible (not opacity: 0).</li>
+    <li><strong>Playful button micro-interactions</strong> — Confetti, paper planes, progress rings. Used as delight moments on key CTAs.</li>
+    <li><strong>Text animations</strong> — Typewriter, word rotation, letter-by-letter. Common in hero sections.</li>
+  </ul>
+
+  <h3>Alternative Libraries</h3>
+  <ul>
+    <li><strong>React Bits:</strong> Standalone animations and backgrounds, framework-agnostic.</li>
+    <li><strong>Eldora UI:</strong> Free and open source animated components.</li>
+    <li><strong>Animata:</strong> Free, open source, motion-focused.</li>
+  </ul>
+</section>
+
+<!-- 6. Sources -->
+<section>
+  <div class="section-label">
+    <span class="section-num">06</span>
+    <h2>Sources & Links</h2>
+  </div>
+  <ul class="link-list">
+    <li><a href="https://21st.dev/community/components/newest">21st.dev — New Community Components</a> <span class="link-domain">21st.dev</span></li>
+    <li><a href="https://21st.dev/community/libraries">21st.dev — 207+ UI Component Libraries</a> <span class="link-domain">21st.dev</span></li>
+    <li><a href="https://21st.dev/blog/ui-components-for-vibe-coding">UI Components for Vibe Coding</a> <span class="link-domain">21st.dev</span></li>
+    <li><a href="https://21st.dev/blog/ai-app-ui-kits">UI Kits for AI Apps</a> <span class="link-domain">21st.dev</span></li>
+    <li><a href="https://ui.aceternity.com/blocks/hero-sections">Aceternity UI — Hero Sections</a> <span class="link-domain">aceternity.com</span></li>
+    <li><a href="https://dribbble.com/resources/agencies/ultimate-dribbble-select-best-shots">Dribbble Select — 2026 Best Shots</a> <span class="link-domain">dribbble.com</span></li>
+    <li><a href="https://dribbble.com/stories/2026/12/15/top-design-trends-2027">Top Design Trends for 2027</a> <span class="link-domain">dribbble.com</span></li>
+    <li><a href="https://dribbble.com/resources/agencies/trendsetter-product-design-agencies">Trendsetter Product Design Agencies 2026</a> <span class="link-domain">dribbble.com</span></li>
+    <li><a href="https://smashingmagazine.com/2026/02/designing-agentic-ai-practical-ux-patterns/">Designing for Agentic AI — Smashing Magazine</a> <span class="link-domain">smashingmagazine.com</span></li>
+    <li><a href="https://smashingmagazine.com/2026/05/practical-interface-patterns-ai-transparency/">Interface Patterns for AI Transparency</a> <span class="link-domain">smashingmagazine.com</span></li>
+    <li><a href="https://solguruz.com/blog/ui-ux-design-trends/">28 UI/UX Design Trends for 2026</a> <span class="link-domain">solguruz.com</span></li>
+    <li><a href="https://designrevision.com/alternatives/magic-ui">Magic UI Alternatives (2026)</a> <span class="link-domain">designrevision.com</span></li>
+    <li><a href="https://www.untitledui.com/blog/react-component-libraries">15 Best React UI Libraries 2026</a> <span class="link-domain">untitledui.com</span></li>
+  </ul>
+</section>
+
+</div>
+</body>
+</html>
